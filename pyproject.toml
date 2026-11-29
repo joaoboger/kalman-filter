@@ -1,0 +1,12 @@
+[project]
+name = "kalman-filter-tracking"
+version = "1.0.0"
+description = "Charged-particle tracking with a combinatorial Kalman filter in a toy detector (MSc, IFT-Unesp, 2022)"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7", "pillow>=9"]
+
+[dependency-groups]
+dev = ["pytest>=7"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
