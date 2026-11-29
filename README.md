@@ -43,7 +43,7 @@ The filter is first tested alone, on 4,000 tracks whose hits are known:
 
 ![Pulls, chi-squared and radius of 4,000 fitted tracks](figures/validation.png)
 
-*Left: the pulls of both parameters are standard normal (sd 1.01), so the filter's error bars are right. Centre: the track $\chi^2$ follows $\chi^2_8$ (mean 8.04). Right: the fitted radius is centred on 15 cm, a 3.1% momentum resolution.*
+*Left: the pulls of both parameters are standard normal (sd 1.01), so the filter's error bars are right. Centre: the track χ² follows the χ² distribution with 8 degrees of freedom (mean 8.04). Right: the fitted radius is centred on 15 cm, a 3.1% momentum resolution.*
 
 The tests in `tests/` check these properties and two more:
 
