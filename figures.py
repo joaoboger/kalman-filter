@@ -146,7 +146,7 @@ def animation(ev, block=6, hold=16):
     fig, ax = plt.subplots(figsize=(5, 5))
     detector(ax)
     ax.plot(*np.reshape(xy(np.arange(10)[:, None], ev.phi), (2, -1)), ".", ms=3, color=HIT, zorder=3)
-    lines = ax.add_collection(LineCollection(segs, lw=0.9))
+    lines = ax.add_collection(LineCollection(segs, lw=1.1))
     title = ax.set_title("Seeds: hit pairs on layers 1-2")
     fig.tight_layout()
     n_frames = (10 - 1) * block + hold
@@ -179,7 +179,7 @@ def animation(ev, block=6, hold=16):
         return [lines]
 
     FuncAnimation(fig, draw, frames=n_frames, interval=1).save(
-        OUT / "ckf.gif", writer=PillowWriter(fps=6), dpi=90)
+        OUT / "ckf.gif", writer=PillowWriter(fps=6), dpi=200)
 
 
 if __name__ == "__main__":
