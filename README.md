@@ -2,7 +2,7 @@
 
 Track finding and fitting for a toy silicon tracker, written from scratch in NumPy and SciPy. It is the track-reconstruction part (Chapter 5) of my MSc dissertation in experimental particle physics, [*Charged particle tracking applied to a search for dark matter in collider experiments*](https://repositorio.unesp.br/bitstream/handle/11449/218980/boger_jps_me_ift.pdf?sequence=5&isAllowed=y). I wrote it at the Institute for Theoretical Physics (IFT), São Paulo State University (Unesp), 2020–2022, supervised by Prof. Thiago R. F. P. Tomei (CMS Collaboration) and funded by a FAPESP MSc fellowship.
 
-![The combinatorial Kalman filter on one event](figures/ckf.gif)
+<p align="center"><img src="figures/ckf.gif" width="600" alt="The combinatorial Kalman filter on one event"></p>
 
 *One event with 15 pions. Every continuation in a wide window appears in amber. The Kalman χ² gate keeps the compatible ones (blue) and the rest fade. At the end the selected tracks are drawn: solid for positive charge, dashed for negative.*
 
@@ -33,7 +33,7 @@ The predicted residual gives each hit a $\chi^2_k = (z_k - \hat z_k)^2 / S_k$. A
 **Combinatorial Kalman filter.** Track finding uses the filter's own prediction:
 
 1. **Seeds.** Pair every hit on layer 1 with the hits on layer 2 that a track with $p_T \ge 0.9$ GeV can reach.
-2. **Propagation.** Extrapolate each branch to the next layer and branch on every hit with $\chi^2_k < 16$, a 4σ gate that drops a true hit with probability $6 \times 10^{-5}$. Keep the 5 lowest-$\chi^2$ branches per seed, as the CMS trajectory builder does by default. The charge needs no separate hypothesis because it is the sign of the fitted $\kappa$.
+2. **Propagation.** Extrapolate each branch to the next layer and branch on every hit with $\chi^2_k < 16$, a 4σ gate that drops a true hit with probability $6 \times 10^{-5}$. Keep the 5 branches with the lowest $\chi^2$ per seed, as the CMS trajectory builder does by default. The charge needs no separate hypothesis because it is the sign of the fitted $\kappa$.
 3. **Selection.** Drop tracks with a $\chi^2_8$ p-value below $10^{-3}$. Then, in ascending $\chi^2$, keep a track only if it shares no hit with a track already kept (the dissertation's "unique tracks").
 4. **Matching.** A track finds a particle if a strict majority of its hits belong to that particle, the criterion of the TrackML challenge.
 

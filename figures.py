@@ -179,7 +179,7 @@ def animation(ev, block=6, hold=16):
         return [lines]
 
     FuncAnimation(fig, draw, frames=n_frames, interval=1).save(
-        OUT / "ckf.gif", writer=PillowWriter(fps=6), dpi=200)
+        OUT / "ckf.gif", writer=PillowWriter(fps=6), dpi=240)
 
 
 if __name__ == "__main__":
